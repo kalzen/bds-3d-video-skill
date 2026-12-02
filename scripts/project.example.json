@@ -1,0 +1,217 @@
+{
+ "_ghi_chu": "Cấu hình dữ liệu bản đồ cho 1 dự án. Toạ độ dạng [kinh độ, vĩ độ] (lon, lat) — lấy từ Google Maps: chuột phải → copy toạ độ (Google cho lat, lon: nhớ ĐẢO lại).",
+ "slug": "mik-vuyen",
+ "origin": [
+  106.725,
+  20.855
+ ],
+ "bbox": [
+  106.64,
+  20.8,
+  106.8,
+  20.93
+ ],
+ "tiles": [
+  {
+   "id": "T0",
+   "c": [
+    106.715,
+    20.845
+   ],
+   "alt": 60000,
+   "px": 2048,
+   "_vai": "toàn vùng, nền xa"
+  },
+  {
+   "id": "T1",
+   "c": [
+    106.725,
+    20.855
+   ],
+   "alt": 20000,
+   "px": 2048,
+   "_vai": "toàn thành phố + dự án"
+  },
+  {
+   "id": "T2",
+   "c": [
+    106.752,
+    20.865
+   ],
+   "alt": 9000,
+   "px": 2048,
+   "_vai": "cả khu vực quanh dự án"
+  },
+  {
+   "id": "T3",
+   "c": [
+    106.6806,
+    20.8567
+   ],
+   "alt": 5000,
+   "px": 2048,
+   "_vai": "điểm mốc trung tâm (cảnh mở đầu)"
+  },
+  {
+   "id": "T4",
+   "c": [
+    106.7535,
+    20.861
+   ],
+   "alt": 4000,
+   "px": 4096,
+   "_vai": "cận cảnh dự án"
+  },
+  {
+   "id": "T5",
+   "c": [
+    106.7545,
+    20.8615
+   ],
+   "alt": 2500,
+   "px": 4096,
+   "_vai": "rất cận dự án (máy quay hạ thấp)"
+  }
+ ],
+ "poi": {
+  "center": {
+   "c": [
+    106.6806,
+    20.8567
+   ],
+   "name": "Nhà hát Lớn",
+   "sub": "Trung tâm Hải Phòng"
+  },
+  "vinwonders": {
+   "c": [
+    106.7496,
+    20.872
+   ],
+   "name": "VinWonders",
+   "sub": "Công viên chủ đề"
+  },
+  "vincom": {
+   "c": [
+    106.7177,
+    20.8782
+   ],
+   "name": "Vincom Mega Mall",
+   "sub": "Trung tâm thương mại"
+  },
+  "airport": {
+   "c": [
+    106.7226,
+    20.818
+   ],
+   "name": "Sân bay Cát Bi",
+   "sub": "Quốc tế"
+  },
+  "marina": {
+   "c": [
+    106.7503,
+    20.8687
+   ],
+   "name": "Marina",
+   "sub": "Bến du thuyền"
+  },
+  "golf": {
+   "c": [
+    106.732,
+    20.876
+   ],
+   "name": "Sân golf 36 hố",
+   "sub": "Sân golf"
+  },
+  "horse": {
+   "c": [
+    106.74754,
+    20.87624
+   ],
+   "name": "Học viện cưỡi ngựa",
+   "sub": "Hoàng Gia"
+  }
+ },
+ "routes": [
+  "center",
+  "vincom",
+  "airport",
+  "vinwonders"
+ ],
+ "site": {
+  "_ghi_chu": "Ranh khu đất: vẽ trên Google Earth/My Maps rồi đọc toạ độ, hoặc đăng ký từ ảnh bản đồ vị trí chính thức. Diện tích tính ra phải lệch < 5% so với số chính thức.",
+  "polygon": [
+   [
+    106.749895,
+    20.867263
+   ],
+   [
+    106.752334,
+    20.867152
+   ],
+   [
+    106.755038,
+    20.860092
+   ],
+   [
+    106.756893,
+    20.855682
+   ],
+   [
+    106.755477,
+    20.852698
+   ],
+   [
+    106.752493,
+    20.852964
+   ],
+   [
+    106.752378,
+    20.856486
+   ],
+   [
+    106.753346,
+    20.85752
+   ]
+  ],
+  "areaHaOfficial": 47.3,
+  "waterSide": "east",
+  "promenade": true,
+  "towers": [
+   {
+    "count": 26,
+    "floors": 30,
+    "w": 64,
+    "d": 22
+   },
+   {
+    "count": 6,
+    "floors": 8,
+    "w": 54,
+    "d": 18,
+    "nearWater": true
+   }
+  ],
+  "orientation": "perpendicular",
+  "crossStreetEvery": 190,
+  "park": [
+   [
+    106.756893,
+    20.855682
+   ],
+   [
+    106.758461,
+    20.852433
+   ],
+   [
+    106.757174,
+    20.852424
+   ],
+   [
+    106.755477,
+    20.852698
+   ]
+  ],
+  "_park": "(tuỳ chọn) mảng xanh/công viên ngoài ranh, trồng cây dày"
+ },
+ "_poi_bat_buoc": "Template dùng các khoá: center (điểm mốc trung tâm), vinwonders, marina, horse, golf, vincom, airport. Dự án khác: đổi tên khoá trong template theo customize.md, hoặc giữ khoá và chỉ đổi toạ độ + nhãn."
+}
