@@ -4,7 +4,7 @@ Thứ tự làm: (1) hỏi những thứ chỉ người dùng biết, (2) tự t
 
 ## A. Bắt buộc hỏi người dùng (không tự đoán)
 
-| # | Thông tin | Vì sao cần | Câu hỏi mẫu (AskUserQuestion) |
+| # | Thông tin | Vì sao cần | Câu hỏi mẫu |
 |---|---|---|---|
 | A1 | **Tên dự án + link** (trang chủ đầu tư hoặc trang dự án) | Nguồn số liệu chính | "Dự án nào? Gửi tên + link trang chính thức (nếu có)." |
 | A2 | **Vai trò người dùng & mục đích** | Quyết định nhãn DEMO, có được dùng phối cảnh/logo, có đăng công khai | Lựa chọn: "Demo chào hàng cho chủ đầu tư/đại lý (không đăng)" / "Đơn vị phân phối được phép, sẽ đăng" / "Chủ đầu tư" |
@@ -43,7 +43,7 @@ Căn: Studio 30–33 m² … Penthouse 150–170 m² · Giá từ 3 tỷ (chủ 
 → Đúng chưa? Sửa/bổ sung gì?
 ```
 
-## C. Thông tin kỹ thuật Claude tự quyết (không hỏi)
+## C. Thông tin kỹ thuật agent tự quyết (không hỏi)
 
 - Gốc toạ độ, bbox, danh sách ô vệ tinh và độ cao (xem `workflow.md` bước 3).
 - Kích thước khối tòa: tháp căn hộ điển hình 60–70 × 20–24 m (dạng tấm), 40 × 40 m (dạng điểm); thấp tầng 50 × 18 m; 3,25 m/tầng.

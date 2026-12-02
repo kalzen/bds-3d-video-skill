@@ -1,6 +1,6 @@
 # Skill AI làm video dự án bất động sản 3D
 
-> **Mỗi ngày 1 Skill AI — Day 1.** Skill cho [Claude Code](https://docs.claude.com/en/docs/claude-code/skills). Bạn đưa tên dự án, Claude dựng một video dọc 9:16 dài 60–70 giây. Máy quay bay từ trung tâm thành phố về dự án trên ảnh vệ tinh Google Earth thật, các tòa nhà 3D mọc lên đúng ranh khu đất. Video có danh sách tiện ích kèm ảnh, bảng loại căn và diện tích, giá, 6 điểm mạnh, giọng đọc và phụ đề tiếng Việt.
+> **Mỗi ngày 1 Skill AI — Day 1.** Skill theo chuẩn mở [Agent Skills](https://agentskills.io), dùng được với Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor và các AI agent khác. Bạn đưa tên dự án, AI dựng một video dọc 9:16 dài 60–70 giây. Máy quay bay từ trung tâm thành phố về dự án trên ảnh vệ tinh Google Earth thật, các tòa nhà 3D mọc lên đúng ranh khu đất. Video có danh sách tiện ích kèm ảnh, bảng loại căn và diện tích, giá, 6 điểm mạnh, giọng đọc và phụ đề tiếng Việt.
 
 ![Khung hình video mẫu MIK Vũ Yên](preview.jpg)
 
@@ -34,37 +34,52 @@
 
 ## Cài đặt
 
-Cần có:
-- Claude Code
+Skill viết theo chuẩn mở [Agent Skills](https://agentskills.io) nên không gắn với một AI nào. Cần có:
+- Một AI agent đọc được skill dạng `SKILL.md` và chạy được lệnh terminal: Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot (agent mode), Cursor…
 - Node.js 18 trở lên
 - Python 3.10 trở lên
 - Một tài khoản Google (để dùng Google Earth Studio, miễn phí)
 
+Tải skill vào thư mục skill mà agent của bạn đọc:
+
+| Agent | Thư mục cá nhân (dùng cho mọi dự án) |
+|---|---|
+| OpenAI Codex, Gemini CLI, GitHub Copilot | `~/.agents/skills/bds-3d-video` |
+| Claude Code | `~/.claude/skills/bds-3d-video` |
+| Agent khác hỗ trợ Agent Skills | thư mục skills theo hướng dẫn của agent đó |
+
 ```bash
-# macOS / Linux
+# macOS / Linux, dùng chung cho Codex, Gemini CLI, Copilot
+git clone https://github.com/kalzen/bds-3d-video-skill ~/.agents/skills/bds-3d-video
+
+# Claude Code
 git clone https://github.com/kalzen/bds-3d-video-skill ~/.claude/skills/bds-3d-video
 
-# Windows (PowerShell)
-git clone https://github.com/kalzen/bds-3d-video-skill "$env:USERPROFILE\.claude\skills\bds-3d-video"
+# Windows (PowerShell): thay ~ bằng $env:USERPROFILE, ví dụ
+git clone https://github.com/kalzen/bds-3d-video-skill "$env:USERPROFILE\.agents\skillsds-3d-video"
 
 pip install edge-tts shapely numpy pillow
 ```
 
-Video được dựng trong một dự án [Remotion](https://www.remotion.dev). Nếu chưa có dự án, cứ nhờ Claude tạo, skill có sẵn hướng dẫn ở `references/workflow.md` bước 0.
+Muốn skill chỉ dùng trong một dự án: clone vào `.agents/skills/bds-3d-video` (hoặc `.claude/skills/bds-3d-video` với Claude Code) ngay trong thư mục dự án.
+
+**Agent chưa hỗ trợ skill?** Clone về bất kỳ đâu, rồi nhắn agent: `Đọc file <đường dẫn>/bds-3d-video/SKILL.md và làm theo để làm video dự án <tên dự án>`. Agent nào đọc được file và chạy được lệnh là làm theo được.
+
+Video được dựng trong một dự án [Remotion](https://www.remotion.dev). Nếu chưa có dự án, cứ nhờ agent tạo, skill có sẵn hướng dẫn ở `references/workflow.md` bước 0.
 
 ## Cách dùng
 
-Mở Claude Code trong thư mục dự án Remotion rồi nhắn:
+Mở agent (Claude Code, Codex, Gemini CLI…) trong thư mục dự án Remotion rồi nhắn:
 
 ```
 Làm video giới thiệu dự án <tên dự án>, link: <link trang dự án>
 ```
 
-Claude sẽ:
+Agent sẽ:
 1. Hỏi những thông tin chỉ bạn biết: mục đích, đối tượng người mua, lời kêu gọi cuối video, giá muốn hiện, ranh khu đất, độ dài video, giọng đọc.
 2. Tự tra quy mô, tiện ích, loại căn, ảnh, khoảng cách, rồi đưa bảng có nguồn để bạn xác nhận một lần.
 3. Viết kịch bản để bạn duyệt.
-4. Chuẩn bị dự án Google Earth Studio. Bạn tự đăng nhập Google, đồng ý điều khoản và chọn thư mục lưu ảnh.
+4. Chuẩn bị dự án Google Earth Studio. Bạn tự đăng nhập Google, đồng ý điều khoản và chọn thư mục lưu ảnh. Agent điều khiển được trình duyệt thì tự bấm các bước còn lại; không thì hướng dẫn bạn bấm từng bước.
 5. Tải đường và lộ trình, dựng mặt bằng 3D, tạo giọng đọc, dựng video.
 6. Render ảnh tĩnh ở từng chương để soát lỗi, sau đó mới render cả video kèm bản nhẹ 720p cho điện thoại.
 
@@ -72,7 +87,7 @@ Claude sẽ:
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `SKILL.md` | Hướng dẫn chính Claude đọc |
+| `SKILL.md` | Hướng dẫn chính agent đọc |
 | `references/intake.md` | Thông tin cần hỏi người dùng và thông tin AI tự tra |
 | `references/storyboard.md` | Khung kịch bản 8 chương, câu mẫu |
 | `references/workflow.md` | Lệnh chi tiết từng bước, cách dùng Earth Studio |

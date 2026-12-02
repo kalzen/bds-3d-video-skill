@@ -46,12 +46,12 @@ Copy `<skill>/scripts/project.example.json` rồi sửa:
 python <skill>/scripts/make_esp.py public/videos/<slug>/project.json   # → earth/project.esp + tiles.json
 ```
 
-Trên Chrome (Claude thao tác bằng công cụ trình duyệt; các bước có ★ là người dùng tự làm):
+Trên Chrome (agent thao tác bằng công cụ điều khiển trình duyệt nếu có; agent không có công cụ này thì đọc từng bước cho người dùng tự bấm. Các bước có ★ luôn là người dùng tự làm):
 
 1. Mở https://earth.google.com/studio/ — ★ đăng nhập Google, ★ tích đồng ý điều khoản + Accept (lần đầu).
 2. Blank Project → File/Import → chọn `earth/project.esp` (upload file).
 3. Render → Advanced: Dimensions **Custom vuông** (4096×4096 hoặc 2048×2048), JPEG, Frames: tất cả; Attribution: giữ chữ "Google Earth" (bắt buộc theo điều khoản).
-4. ★ Bấm **Choose folder** chọn thư mục lưu + ★ cho phép Chrome ghi file (bong bóng trên thanh địa chỉ, Claude không thấy/bấm được).
+4. ★ Bấm **Choose folder** chọn thư mục lưu + ★ cho phép Chrome ghi file (bong bóng trên thanh địa chỉ, agent không thấy/bấm được).
 5. Start. **Giữ tab Earth Studio ở phía trước** — chuyển tab khác là nó tạm dừng ("Continue rendering").
 6. Ảnh ra `footage/<tên>_00.jpeg …`: khung i = ô thứ i trong `tiles`. Đổi tên/resize sang `earth/<id>.jpg` (ô ≤ 4 000 m giữ 4096, còn lại 2048), JPEG q88.
 

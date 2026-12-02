@@ -8,9 +8,15 @@ description: Dựng VIDEO GIỚI THIỆU DỰ ÁN BẤT ĐỘNG SẢN dạng 9:1
 Quy trình đã chạy thật với dự án **MIK Vũ Yên (Imperia Royal Island, Hải Phòng)**: video 69 giây, 8 chương, 32 tòa 3D, 8 tiện ích có ảnh.
 Skill gồm: câu hỏi đầu vào, kịch bản mẫu, script dữ liệu (Earth Studio, OSM, mặt bằng), template code Remotion, script giọng đọc và kiểm tra.
 
+**Dùng với agent nào:** skill viết theo chuẩn mở [Agent Skills](https://agentskills.io), chạy được với mọi AI agent đọc được `SKILL.md`, đọc/ghi file và chạy lệnh terminal (Claude Code, OpenAI Codex, Gemini CLI, GitHub Copilot, Cursor…). Trong file này, "agent" là AI đang làm theo skill. Tên công cụ cụ thể của từng agent chỉ là ví dụ:
+- **Hỏi người dùng:** dùng công cụ hỏi đáp có lựa chọn nếu agent có (ví dụ AskUserQuestion của Claude Code); không có thì hỏi thẳng trong chat, đánh số câu hỏi.
+- **Thao tác trình duyệt** (bước Earth Studio): dùng công cụ điều khiển trình duyệt nếu agent có; không có thì đưa người dùng từng bước trong `references/workflow.md` để họ tự bấm, rồi chờ họ báo xong.
+- **Xem ảnh** (soát tờ khung hình): agent đọc được ảnh thì tự soát; không đọc được thì gửi tờ ảnh cho người dùng xem và hỏi lỗi.
+- `<skill>` trong các lệnh là đường dẫn thư mục skill trên máy (ví dụ `~/.agents/skills/bds-3d-video` hoặc `~/.claude/skills/bds-3d-video`).
+
 ## Nguyên tắc bắt buộc
 
-1. **Hỏi đủ thông tin trước khi dựng.** Dùng danh sách trong `references/intake.md`, hỏi bằng AskUserQuestion (tối đa 4 câu/lần, mỗi câu tự đứng được). Việc tra được trên mạng (quy mô, tiện ích, ảnh) thì **tự tra trước**, rồi chỉ hỏi người dùng để **xác nhận** hoặc bổ sung chỗ thiếu.
+1. **Hỏi đủ thông tin trước khi dựng.** Dùng danh sách trong `references/intake.md`, hỏi gọn từng đợt (tối đa 4 câu/lần, mỗi câu tự đứng được, có sẵn lựa chọn gợi ý). Việc tra được trên mạng (quy mô, tiện ích, ảnh) thì **tự tra trước**, rồi chỉ hỏi người dùng để **xác nhận** hoặc bổ sung chỗ thiếu.
 2. **Số liệu phải có nguồn.** Mọi con số trên video (ha, số tòa, số căn, diện tích căn, giá, km) lấy từ trang chủ đầu tư/báo chí/đo trên bản đồ. Giá ưu tiên nguồn chính thức của chủ đầu tư; nguồn môi giới lệch thì báo người dùng chọn. Khoảng cách lấy từ OSRM (lái xe thật), ghi "khoảng".
 3. **Bản quyền + nhãn DEMO.** Ảnh phối cảnh, logo, tên thương hiệu của chủ đầu tư là của họ: nếu người dùng KHÔNG phải chủ đầu tư/đơn vị phân phối được phép, video chỉ là bản **demo chào hàng**, gắn nhãn "VIDEO DEMO", **không đăng công khai**. Chân trang ghi nguồn: "Ảnh vệ tinh: Google Earth · Đường: © OpenStreetMap · Khối 3D mô phỏng, không phải thiết kế chi tiết". **Không** ghi tên website/môi giới ở chân trang trừ khi người dùng yêu cầu.
 4. **Tài khoản là của người dùng.** Earth Studio cần đăng nhập Google + đồng ý điều khoản: người dùng tự làm. Không nhập mật khẩu, không bấm đồng ý điều khoản, không chọn thư mục trong hộp thoại hệ điều hành thay người dùng — nhờ họ và chờ trả lời "Xong rồi".
@@ -23,16 +29,16 @@ Skill gồm: câu hỏi đầu vào, kịch bản mẫu, script dữ liệu (Ear
 
 | # | Bước | Ra | Ai làm |
 |---|---|---|---|
-| 1 | **Thu thập** — hỏi theo `intake.md`, tự tra web, tải ảnh tiện ích + phối cảnh + bản đồ vị trí | `public/videos/<slug>/ref/`, ghi chú số liệu có nguồn | Claude + người dùng xác nhận |
-| 2 | **Kịch bản** — 10–12 câu theo khung 8 chương trong `references/storyboard.md`, 55–75 giây | `script.txt` (`id \| câu`) | Claude, người dùng duyệt |
-| 3 | **Cấu hình bản đồ** — `project.json`: gốc toạ độ, bbox, 5–10 ô vệ tinh, POI, ranh khu đất, nhóm tòa | `project.json` | Claude (ranh: xác nhận với người dùng) |
-| 4 | **Ảnh vệ tinh** — `make_esp.py` → Earth Studio import + render ô vuông → đổi tên `T0.jpg…` | `earth/*.jpg` | Claude thao tác Chrome; người dùng đăng nhập, đồng ý điều khoản, chọn thư mục |
-| 5 | **Đường + lộ trình** — `fetch_osm.py` (Overpass + OSRM) | `osm/roads.json`, `osm/route-*.json` | Claude |
-| 6 | **Mặt bằng 3D** — `prep_scene.py`, soát `out/<slug>-layout.jpg` (diện tích lệch < 5%, đủ tòa) | `scene.json` | Claude |
-| 7 | **Giọng đọc** — `edge_cues.py` (edge-tts, mốc từng từ) | `voice.wav`, `cues.json` | Claude |
-| 8 | **Code video** — copy `template/`, sửa theo `references/customize.md`, `check_cues.py` = 0 lỗi, tsc + eslint sạch | `src/videos/<slug>/` | Claude |
-| 9 | **Soát hình** — `stills.mjs` ở mỗi chương, ghép tờ xem, sửa | `out/st-<slug>/` | Claude |
-| 10 | **Render + hoàn thiện** — render `--gl=angle`, loudnorm −14 LUFS, yuv420p bt709, `verify-audio.mjs`, bản nhẹ 720p cho điện thoại | `out/<slug>-send.mp4` | Claude |
+| 1 | **Thu thập** — hỏi theo `intake.md`, tự tra web, tải ảnh tiện ích + phối cảnh + bản đồ vị trí | `public/videos/<slug>/ref/`, ghi chú số liệu có nguồn | Agent + người dùng xác nhận |
+| 2 | **Kịch bản** — 10–12 câu theo khung 8 chương trong `references/storyboard.md`, 55–75 giây | `script.txt` (`id \| câu`) | Agent, người dùng duyệt |
+| 3 | **Cấu hình bản đồ** — `project.json`: gốc toạ độ, bbox, 5–10 ô vệ tinh, POI, ranh khu đất, nhóm tòa | `project.json` | Agent (ranh: xác nhận với người dùng) |
+| 4 | **Ảnh vệ tinh** — `make_esp.py` → Earth Studio import + render ô vuông → đổi tên `T0.jpg…` | `earth/*.jpg` | Agent thao tác trình duyệt (hoặc hướng dẫn người dùng bấm); người dùng đăng nhập, đồng ý điều khoản, chọn thư mục |
+| 5 | **Đường + lộ trình** — `fetch_osm.py` (Overpass + OSRM) | `osm/roads.json`, `osm/route-*.json` | Agent |
+| 6 | **Mặt bằng 3D** — `prep_scene.py`, soát `out/<slug>-layout.jpg` (diện tích lệch < 5%, đủ tòa) | `scene.json` | Agent |
+| 7 | **Giọng đọc** — `edge_cues.py` (edge-tts, mốc từng từ) | `voice.wav`, `cues.json` | Agent |
+| 8 | **Code video** — copy `template/`, sửa theo `references/customize.md`, `check_cues.py` = 0 lỗi, tsc + eslint sạch | `src/videos/<slug>/` | Agent |
+| 9 | **Soát hình** — `stills.mjs` ở mỗi chương, ghép tờ xem, sửa | `out/st-<slug>/` | Agent |
+| 10 | **Render + hoàn thiện** — render `--gl=angle`, loudnorm −14 LUFS, yuv420p bt709, `verify-audio.mjs`, bản nhẹ 720p cho điện thoại | `out/<slug>-send.mp4` | Agent |
 
 ## Yêu cầu chất lượng (người dùng đã chốt)
 
