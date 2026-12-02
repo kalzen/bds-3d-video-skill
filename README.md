@@ -56,7 +56,7 @@ git clone https://github.com/kalzen/bds-3d-video-skill ~/.agents/skills/bds-3d-v
 git clone https://github.com/kalzen/bds-3d-video-skill ~/.claude/skills/bds-3d-video
 
 # Windows (PowerShell): thay ~ bằng $env:USERPROFILE, ví dụ
-git clone https://github.com/kalzen/bds-3d-video-skill "$env:USERPROFILE\.agents\skillsds-3d-video"
+git clone https://github.com/kalzen/bds-3d-video-skill "$env:USERPROFILE\.agents\skills\bds-3d-video"
 
 pip install edge-tts shapely numpy pillow
 ```
